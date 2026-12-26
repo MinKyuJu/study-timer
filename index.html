@@ -71,6 +71,21 @@ h3{margin:0 0 10px;font-size:18px}
 .tot .ti i{margin:0}
 .tot #bigTotal{display:block;font-size:clamp(50px,15vw,74px);font-weight:700;letter-spacing:-.03em;line-height:1;margin-top:26px;font-variant-numeric:tabular-nums}
 .tot .chipd{box-shadow:none}
+.trow{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:26px}
+.tot .trow #bigTotal{margin-top:0}
+.ring{width:84px;height:84px;flex:none;border-radius:50%;position:relative;display:grid;place-items:center;padding:0}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring svg circle{fill:none;stroke-width:8}
+.ring .bg{stroke:color-mix(in srgb,var(--acc) 16%,transparent)}
+.ring .fg{stroke:var(--acc);stroke-linecap:round;transition:stroke-dashoffset .6s}
+.ring b{position:relative;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.ring.done b{color:var(--acc2)}
+.ring.add{background:var(--solid);border:2px dashed color-mix(in srgb,var(--acc) 45%,transparent);font-size:13px;font-weight:700;color:var(--acc2);line-height:1.2}
+.gl{font-size:14px;color:var(--mut);margin-top:12px;min-height:20px}
+.gl b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chips button{background:var(--card);border-radius:999px;padding:0 16px;min-height:40px;font-weight:700;font-size:15px}
+.chips button.on{background:var(--acc);color:#fff}
 .sech{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}
 .sech b{font-size:21px;font-weight:700}
 .sech button{color:var(--mut);font-size:15px;min-height:36px;padding:0 4px}
@@ -97,6 +112,7 @@ h3{margin:0 0 10px;font-size:18px}
 <section class="scr" id="sT">
  <div class="top"><div class="wrap"><div class="av" id="tAv" aria-hidden="true">공</div><div class="hi"><b id="tHi">안녕하세요</b><span id="tDate"></span></div><span class="sp"></span><button class="ib rb" id="tTheme" aria-label="화면 밝기 모드 바꾸기"></button><button class="ib rb" id="tMenu" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></button></div></div>
  <div class="body"><div class="wrap">
+  <div class="banner" id="bkB"><span class="grow" id="bkT"></span><button class="btn acc" id="bkGo" style="min-height:38px;font-size:14px;padding:0 14px">지금 백업</button><button class="ib" id="bkX" aria-label="나중에">✕</button></div>
   <div class="banner" id="inst"><span class="grow"><b>앱으로 설치:</b> Safari 공유 버튼 → 홈 화면에 추가</span><button class="ib" id="instx" aria-label="닫기">✕</button></div>
   <h2 class="hero">오늘도 공부해 볼까요?</h2>
   <div class="stats">
@@ -104,7 +120,7 @@ h3{margin:0 0 10px;font-size:18px}
    <div class="stt s2"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></i><b id="stTodo">0개</b><span>할 일 완료</span></div>
    <div class="stt s3"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></i><b id="stStreak">0일</b><span>연속 공부 🔥</span></div>
   </div>
-  <div class="tot"><div class="row" style="justify-content:space-between"><span class="ti"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></i>오늘 공부한 시간</span><button class="chipd" id="tDday">D-?</button></div><b id="bigTotal">0:00:00</b></div>
+  <div class="tot"><div class="row" style="justify-content:space-between"><span class="ti"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg></i>오늘 공부한 시간</span><button class="chipd" id="tDday">D-?</button></div><div class="trow"><b id="bigTotal">0:00:00</b><button class="ring" id="goalR" aria-label="하루 목표 정하기"></button></div><div class="gl" id="goalL"></div></div>
   <div class="sech"><b>과목</b><button id="editS">편집</button></div>
   <div class="subs" id="subs"></div>
   <div class="sech"><b>바로가기</b></div>
@@ -230,6 +246,7 @@ h3{margin:0 0 10px;font-size:18px}
  <div class="fs"><i id="fDot"></i><span id="fSub"></span></div>
  <div class="fb" id="fBig">0:00:00</div>
  <div class="fm">이번 집중 <b id="fSes">0:00:00</b> · 오늘 전체 <b id="fTot">0:00:00</b></div>
+ <div class="fm" id="fGoal"></div>
  <div id="fAl"></div>
  <button id="fStop" aria-label="공부 멈추기"><i></i></button>
  <button id="fMin">작게 보기</button>
@@ -304,8 +321,8 @@ const lget=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return nu
 const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const flag=k=>{try{return localStorage.getItem('studyapp.'+k)==='1'}catch(e){return false}};
 const setFlag=k=>{try{localStorage.setItem('studyapp.'+k,'1')}catch(e){}};
-const fresh=()=>({subjects:['국어','영어','수학'],last:'수학',set:{alarm:0,nick:''},run:null,groups:[],sessions:[],decks:[],todos:[],events:[]});
-function norm(o){o=Object.assign(fresh(),o||{});o.set=Object.assign({alarm:0,nick:''},o.set);if(o.subj&&!o.last)o.last=o.subj;COLS.forEach(c=>{if(!Array.isArray(o[c]))o[c]=[];o[c].forEach(x=>{if(!x.id)x.id=uid()})});o.sessions.forEach(s=>{if(!s.start)s.start=(s.t||Date.now())-secOf(s)*1000});if(!Array.isArray(o.groups))o.groups=[];return o}
+const fresh=()=>({subjects:['국어','영어','수학'],last:'수학',set:{alarm:0,nick:'',goal:0},run:null,groups:[],sessions:[],decks:[],todos:[],events:[]});
+function norm(o){o=Object.assign(fresh(),o||{});o.set=Object.assign({alarm:0,nick:'',goal:0},o.set);if(o.subj&&!o.last)o.last=o.subj;COLS.forEach(c=>{if(!Array.isArray(o[c]))o[c]=[];o[c].forEach(x=>{if(!x.id)x.id=uid()})});o.sessions.forEach(s=>{if(!s.start)s.start=(s.t||Date.now())-secOf(s)*1000});if(!Array.isArray(o.groups))o.groups=[];return o}
 let key=LKEY,S=norm(lget(LKEY));
 if(!lget(LKEY))S.decks=[{id:uid(),name:'영어 단어 (예시)',cards:[['diligent','부지런한, 성실한'],['consistent','꾸준한, 일관된'],['review','복습하다']].map(([q,a])=>({id:uid(),q,a,box:0,due:today()}))}];
 const saveLocal=()=>lset(key,S);
@@ -367,7 +384,7 @@ let focusOpen=false;
 function openFocus(){if(!S.run)return;focusOpen=true;$('#focus').classList.remove('off');wakeOn();drawFocus()}
 function closeFocus(){focusOpen=false;$('#focus').classList.add('off');wakeOff()}
 function syncFocus(){if(focusOpen&&!S.run)closeFocus()}
-function drawFocus(){if(!S.run)return;$('#fSub').textContent=S.run.subj;$('#fDot').style.background=col(S.run.subj);$('#fBig').textContent=fmt(live(S.run.subj));$('#fSes').textContent=fmt((Date.now()-S.run.start)/1000);$('#fTot').textContent=fmt(live())}
+function drawFocus(){if(!S.run)return;$('#fSub').textContent=S.run.subj;$('#fDot').style.background=col(S.run.subj);$('#fBig').textContent=fmt(live(S.run.subj));$('#fSes').textContent=fmt((Date.now()-S.run.start)/1000);$('#fTot').textContent=fmt(live());{const g=S.set.goal*60,t=live();$('#fGoal').innerHTML=g?(t>=g?'🎉 오늘 목표 달성!':'목표까지 <b>'+fmt(g-t)+'</b> 남았어요'):''}}
 $('#fStop').onclick=()=>stopRun();
 $('#fMin').onclick=()=>{closeFocus();render()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(focusOpen)wakeOn();tick()}});
@@ -388,11 +405,20 @@ function render(){
 /* timer screen */
 const IC={play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>'};
 function streak(){let k=0,d=live()?today():addDays(today(),-1);while(live(null,d)>0&&k<999){k++;d=addDays(d,-1)}return k}
-function rStats(){const m=Math.floor(live()/60);$('#stTime').textContent=m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'분';}
+const RC=2*Math.PI*38;
+function rGoal(){const g=S.set.goal*60,t=live(),r=$('#goalR'),l=$('#goalL');if(!r)return;
+ if(!g){r.className='ring add';r.innerHTML='목표<br>정하기';l.textContent='하루 목표를 정하면 진행률을 보여줘요';return}
+ const pct=Math.min(1,t/g),done=t>=g;r.className='ring'+(done?' done':'');
+ const h=`<svg viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="38"/><circle class="fg" cx="42" cy="42" r="38" stroke-dasharray="${RC}" stroke-dashoffset="${RC*(1-pct)}"/></svg><b>${done?'✓':Math.floor(pct*100)+'%'}</b>`;
+ if(r.dataset.h!==h){r.innerHTML=h;r.dataset.h=h}
+ l.innerHTML=done?'🎉 오늘 목표 <b>'+hm(g)+'</b> 달성!':'목표 <b>'+hm(g)+'</b> · '+hm(g-t)+' 남았어요';}
+function checkGoal(){const g=S.set.goal*60;if(!g||live()<g)return;let d=null;try{d=localStorage.getItem('studyapp.goaldone')}catch(e){}if(d===today())return;try{localStorage.setItem('studyapp.goaldone',today())}catch(e){}
+ if(S.run){beep();toast('🎉 오늘 목표 '+hm(g)+' 달성! 정말 잘했어요')}}
+function rStats(){rGoal();const m=Math.floor(live()/60);$('#stTime').textContent=m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'분';}
 function rTimer(){const d=new Date(),h=d.getHours();$('#tDate').textContent=(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+WD[d.getDay()]+')';
  $('#tHi').textContent=h<5?'늦은 밤이에요':h<12?'좋은 아침이에요':h<18?'좋은 오후예요':'좋은 저녁이에요';if(S.set.nick)$('#tDate').textContent=S.set.nick+'님 · '+$('#tDate').textContent;
  $('#tAv').textContent=(S.set.nick||'공')[0];
- rStats();$('#stTodo').textContent=S.todos.filter(t=>t.done).length+'개';$('#stStreak').textContent=streak()+'일';
+ rStats();rBkBanner();$('#stTodo').textContent=S.todos.filter(t=>t.done).length+'개';$('#stStreak').textContent=streak()+'일';
  const due=S.decks.reduce((a,x)=>a+x.cards.filter(c=>c.due<=today()).length,0),td=S.todos.filter(t=>!t.done).length,dd=dday();
  $('#qaF').textContent=S.run?S.run.subj+' 공부 중':(S.subjects.includes(S.last)?S.last+' 이어서 하기':'바로 시작하기');
  $('#qaC').textContent=due?'오늘 복습 '+due+'장':'카드 복습';$('#qaT').textContent=td?td+'개 남았어요':'오늘 할 공부';$('#qaE').textContent=dd||'D-day 관리';
@@ -406,6 +432,8 @@ $('#subs').addEventListener('click',e=>{const g=e.target.closest('[data-go]'),r=
  if(r){const s=S.subjects[+r.dataset.rm];if(S.run&&S.run.subj===s)stopRun();S.subjects=S.subjects.filter(x=>x!==s);putState();render()}});
 $('#editS').onclick=()=>{editing=!editing;render()};
 $('#tMenu').onclick=()=>openSheet(menuSheet);
+$('#goalR').onclick=()=>openSheet(goalSheet);
+$('#bkGo').onclick=exportFile;$('#bkX').onclick=()=>{try{localStorage.setItem('studyapp.bksnooze',String(Date.now()))}catch(e){}rBkBanner()};
 $('#qa').onclick=e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=b.dataset.q;
  if(q==='focus'){if(S.run)openFocus();else start(S.subjects.includes(S.last)?S.last:S.subjects[0]||'공부')}
  else openSheet({cards:cardsSheet,todo:todoSheet,events:eventsSheet}[q])};
@@ -515,9 +543,9 @@ function openSheet(fn){sheetFn=fn;$('#sheet').classList.add('on');$('#sheet').se
 function closeSheet(){sheetFn=null;$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');cardQ=[];}
 $('#shX').onclick=closeSheet;$('#sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 function menuSheet(){$('#shT').textContent='메뉴';const due=S.decks.reduce((a,d)=>a+d.cards.filter(c=>c.due<=today()).length,0),td=S.todos.filter(t=>!t.done).length;
- const it=[['cards','#2f6bff','A','암기카드',due?'복습 '+due+'장':''],['todo','#14a37f','✓','할 일',td?td+'개 남음':''],['events','#ff5a36','D','시험 · 일정',dday()||''],['settings','#6b7280','⚙','설정',''],['acct','#3aa0c8','☁','계정 · 백업',acctSt==='cloud'?'계정에 저장 중':'이 기기에만 저장']];
+ const it=[['goal','#f5a524','◎','하루 목표',S.set.goal?hm(S.set.goal*60):'정하기'],['cards','#2f6bff','A','암기카드',due?'복습 '+due+'장':''],['todo','#14a37f','✓','할 일',td?td+'개 남음':''],['events','#ff5a36','D','시험 · 일정',dday()||''],['settings','#6b7280','⚙','설정',''],['acct','#3aa0c8','☁','계정 · 백업',bkAgo()]];
  $('#shB').innerHTML=it.map(([k,c,i,t,s])=>`<button class="mi" data-k="${k}"><em style="background:${c}">${i}</em><span>${t}</span><small>${esc(s)}</small></button>`).join('');
- $('#shB').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openSheet({cards:cardsSheet,todo:todoSheet,events:eventsSheet,settings:setSheet,acct:acctSheet}[b.dataset.k]))}
+ $('#shB').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>openSheet({cards:cardsSheet,todo:todoSheet,events:eventsSheet,settings:setSheet,acct:acctSheet,goal:goalSheet}[b.dataset.k]))}
 
 function sesSheet(id){const s=S.sessions.find(x=>x.id===id);if(!s){closeSheet();return}$('#shT').textContent=s.s;
  $('#shB').innerHTML=`<p style="font-size:18px;margin-top:0"><b>${hhmm(s.start)} – ${hhmm(s.end||s.start+secOf(s)*1000)}</b> · ${hm(secOf(s))}</p><button class="btn soft w" id="dl" style="color:var(--acc2)">이 기록 지우기</button>`;
@@ -533,20 +561,48 @@ function addSheet(){$('#shT').textContent='추가';
 function eventsSheet(){$('#shT').textContent='시험 · 일정';const up=S.events.filter(e=>e.d>=today()).sort((a,b)=>(a.d+(a.time||''))<(b.d+(b.time||''))?-1:1);
  $('#shB').innerHTML=`<div style="margin-bottom:14px">${up.map(e=>{const d=pd(e.d),n=Math.round((d-pd(today()))/864e5);return`<div class="li"><div>${e.exam?'<span class="tag">시험</span>':''}<b>${esc(e.title)}</b><br><span class="mut">${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})${e.time?' '+e.time:''} · ${n?'D-'+n:'오늘'}</span></div><button class="x" data-x="${esc(e.id)}" aria-label="지우기">✕</button></div>`}).join('')||'<div class="empty">다가오는 일정이 없어요</div>'}</div><h3>새 일정</h3>${evForm(today())}`;
  bindEv();$('#shB').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{del('events',b.dataset.x);render()})}
+function goalSheet(){$('#shT').textContent='하루 목표';const g=S.set.goal;
+ $('#shB').innerHTML=`<p class="mut" style="margin-top:0">매일 공부할 목표 시간을 정해요. 타이머 화면의 링이 채워지고, 다 채우면 알려줘요.</p>
+ <div class="chips">${[60,120,180,240,300,360,480].map(m=>`<button data-m="${m}" class="${g===m?'on':''}">${m/60}시간</button>`).join('')}</div>
+ <div class="step" style="margin:6px 0 16px"><button data-d="-30" aria-label="30분 줄이기">−</button><input id="gm" type="number" inputmode="numeric" min="0" max="960" step="30" value="${g}" aria-label="목표(분)">분<button data-d="30" aria-label="30분 늘리기">+</button></div>
+ ${g?'<button class="btn soft w" id="goff">목표 끄기</button>':''}`;
+ const setG=v=>{v=Math.round(+v);if(!isFinite(v))return;S.set.goal=Math.min(960,Math.max(0,v));putState();render();goalSheet()};
+ $('#shB').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setG(+b.dataset.m));
+ $('#shB').querySelectorAll('.step button').forEach(b=>b.onclick=()=>setG(S.set.goal+ +b.dataset.d));$('#gm').onchange=()=>setG($('#gm').value);
+ const o=$('#goff');if(o)o.onclick=()=>setG(0)}
 function setSheet(){$('#shT').textContent='설정';
  $('#shB').innerHTML=`<div class="card"><h3>휴식 알림</h3><p class="mut" style="margin-top:0">공부를 시작하고 정해진 시간마다 소리로 알려줘요. 0분이면 꺼져요.</p><div class="step"><button data-d="-1" aria-label="1분 줄이기">−</button><input id="al" type="number" inputmode="numeric" min="0" max="180" value="${S.set.alarm}" aria-label="알림 간격(분)">분마다<button data-d="1" aria-label="1분 늘리기">+</button></div></div>
  <div class="card"><h3>그룹 닉네임</h3><form class="row" id="nf"><input class="grow" id="nn" maxlength="12" value="${esc(S.set.nick)}" placeholder="닉네임"><button class="btn">저장</button></form></div>
+ <button class="mi" id="sg" style="border-top:0"><em style="background:#ff5a36">◎</em><span>하루 목표</span><small>${S.set.goal?hm(S.set.goal*60):'꺼짐'}</small></button>
  <p class="mut">과목 추가·삭제는 타이머 화면의 '편집'에서 할 수 있어요.</p>`;
+ $('#sg').onclick=()=>openSheet(goalSheet);
  const setA=v=>{v=Math.round(+v);if(!isFinite(v))return;S.set.alarm=Math.min(180,Math.max(0,v));putState();$('#al').value=S.set.alarm};
  $('#shB').querySelectorAll('.step button').forEach(b=>b.onclick=()=>setA(S.set.alarm+ +b.dataset.d));$('#al').onchange=()=>setA($('#al').value);
  $('#nf').onsubmit=e=>{e.preventDefault();S.set.nick=$('#nn').value.trim();putState();pushGroups();toast('저장했어요')}}
+const bkLast=()=>{try{return +localStorage.getItem('studyapp.lastbk')||0}catch(e){return 0}};
+function bkAgo(){const t=bkLast();if(!t)return S.sessions.length?'백업한 적 없음':'';const n=Math.floor((Date.now()-t)/864e5);return n?'마지막 백업 '+n+'일 전':'오늘 백업함'}
+function bkData(){const o=JSON.parse(JSON.stringify(S));delete o.run;o.app='study-timer';o.ver=1;o.saved=new Date().toISOString();return o}
+async function exportFile(){const name='study-timer-backup-'+today()+'.json',txt=JSON.stringify(bkData());
+ const done=()=>{try{localStorage.setItem('studyapp.lastbk',String(Date.now()))}catch(e){}render()};
+ try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});done();toast('백업 파일을 저장했어요');return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);done();toast('백업 파일을 내려받았어요')}
+function mergeBackup(raw){let o;raw=String(raw).trim();try{o=JSON.parse(raw)}catch(e){o=JSON.parse(decodeURIComponent(escape(atob(raw))))}
+ if(!o||typeof o!=='object'||!Array.isArray(o.sessions))throw new Error('bad');['app','ver','saved'].forEach(k=>delete o[k]);o=norm(o);let n=0;
+ COLS.forEach(c=>{const have=new Set(S[c].map(x=>x.id));o[c].forEach(x=>{if(!have.has(x.id)){put(c,x);n++}})});
+ S.subjects=[...new Set([...S.subjects,...o.subjects])];if(!S.set.goal&&o.set.goal)S.set.goal=o.set.goal;if(!S.set.nick&&o.set.nick)S.set.nick=o.set.nick;putState();render();return n}
+function importFile(){const i=document.createElement('input');i.type='file';i.accept='.json,application/json,text/plain';
+ i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;f.text().then(t=>{const n=mergeBackup(t);toast(n?'백업에서 '+n+'개 기록을 불러왔어요':'새로 불러올 기록이 없어요 (이미 다 있어요)')}).catch(()=>toast('이 파일은 공부 타이머 백업이 아니에요'))};i.click()}
+function rBkBanner(){const b=$('#bkB');if(!b)return;const t=bkLast(),n=t?Math.floor((Date.now()-t)/864e5):null;let snooze=0;try{snooze=+localStorage.getItem('studyapp.bksnooze')||0}catch(e){}
+ const show=S.sessions.length>=5&&(n===null||n>=7)&&Date.now()-snooze>3*864e5;b.classList.toggle('on',show);if(show)$('#bkT').textContent=n===null?'기록을 백업 파일로 저장해 두세요':'마지막 백업이 '+n+'일 전이에요'}
 function acctSheet(){$('#shT').textContent='계정 · 백업';const t={cloud:['Claude 계정에 저장 중','어느 기기에서 이 앱을 열어도 기록이 그대로 있어요.'],local:['이 기기에 저장 중','기록은 이 폰 안에 저장돼요. 다른 기기로 옮길 땐 아래 백업을 쓰세요.'],wait:['계정 확인 중…',''],err:['저장이 잠시 안 됐어요','인터넷 연결을 확인해 주세요. 이 기기에는 저장돼 있어요.']}[acctSt];
  const k=streak(),all=S.sessions.reduce((a,s)=>a+secOf(s),0);
  $('#shB').innerHTML=`<div class="card acct ${acctSt==='cloud'?'on':''}"><i></i><div><b>${t[0]}</b><div class="mut">${t[1]}</div></div></div>
  <div class="kpi"><div><b>${k}</b><span>연속 공부일</span></div><div><b>${(all/3600).toFixed(1)}</b><span>누적 시간</span></div><div><b>${new Set(S.sessions.map(s=>s.d)).size}</b><span>공부한 날</span></div></div>
- <div class="card"><h3>백업</h3><p class="mut" style="margin-top:0">백업 문자열을 메모에 보관해 두면 폰을 바꿔도 기록을 되살릴 수 있어요.</p><div class="row"><button class="btn" id="bc" style="min-height:40px;font-size:15px">백업 복사</button><button class="btn soft" id="bl" style="min-height:40px;font-size:15px">붙여넣은 백업 불러오기</button></div><textarea id="bk" style="margin-top:10px;background:var(--bg)" placeholder="백업 문자열 붙여넣기"></textarea><p class="mut" id="bm"></p></div>`;
- $('#bc').onclick=async()=>{const o=Object.assign({},S);delete o.run;const s=btoa(unescape(encodeURIComponent(JSON.stringify(o))));$('#bk').value=s;try{await navigator.clipboard.writeText(s);$('#bm').textContent='복사했어요. 메모에 붙여넣어 보관하세요.'}catch(e){$('#bk').select();$('#bm').textContent='글자를 길게 눌러 전체 선택 후 복사하세요.'}};
- $('#bl').onclick=()=>{try{const o=norm(JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim())))));COLS.forEach(c=>{const have=new Set(S[c].map(x=>x.id));o[c].forEach(x=>{if(!have.has(x.id))put(c,x)})});S.subjects=[...new Set([...S.subjects,...o.subjects])];putState();render();toast('백업을 합쳤어요')}catch(e){$('#bm').textContent='백업 문자열이 올바르지 않아요.'}}}
+ <div class="card"><h3>백업 파일</h3><p class="mut" style="margin-top:0">기록을 파일 하나로 저장해요. 아이폰에서는 공유 창이 뜨면 <b>'파일에 저장'</b>을 눌러 iCloud Drive에 넣어 두세요. 앱을 지우거나 폰을 바꿔도 이 파일로 되살릴 수 있어요.</p><div class="row"><button class="btn acc grow" id="fx" style="min-height:48px">파일로 저장</button><button class="btn soft grow" id="fi" style="min-height:48px">파일 불러오기</button></div><p class="mut" style="margin-bottom:0">${esc(bkAgo()||'아직 기록이 없어요')} · 일주일이 지나면 타이머 화면에서 알려드려요. 불러오면 지금 기록은 그대로 두고, 없는 기록만 더해요.</p></div>
+ <div class="card"><h3>백업 문자열</h3><p class="mut" style="margin-top:0">파일 대신 글자로 복사해 메모에 붙여넣을 수도 있어요.</p><div class="row"><button class="btn" id="bc" style="min-height:40px;font-size:15px">백업 복사</button><button class="btn soft" id="bl" style="min-height:40px;font-size:15px">붙여넣은 백업 불러오기</button></div><textarea id="bk" style="margin-top:10px;background:var(--bg)" placeholder="백업 문자열 붙여넣기"></textarea><p class="mut" id="bm"></p></div>`;
+ $('#fx').onclick=exportFile;$('#fi').onclick=importFile;
+ $('#bc').onclick=async()=>{const o=Object.assign({},S);delete o.run;const s=btoa(unescape(encodeURIComponent(JSON.stringify(o))));$('#bk').value=s;try{await navigator.clipboard.writeText(s);try{localStorage.setItem('studyapp.lastbk',String(Date.now()))}catch(e){}$('#bm').textContent='복사했어요. 메모에 붙여넣어 보관하세요.'}catch(e){$('#bk').select();$('#bm').textContent='글자를 길게 눌러 전체 선택 후 복사하세요.'}};
+ $('#bl').onclick=()=>{try{const n=mergeBackup($('#bk').value);toast(n?'백업에서 '+n+'개 기록을 불러왔어요':'새로 불러올 기록이 없어요')}catch(e){$('#bm').textContent='백업 문자열이 올바르지 않아요.'}}}
 function todoSheet(){$('#shT').textContent='할 일';const l=[...S.todos].sort((a,b)=>a.done-b.done||b.t-a.t);
  $('#shB').innerHTML=`<form class="row" id="tf" style="margin-bottom:10px"><input class="grow" id="ti" maxlength="80" placeholder="예: 수학 문제집 30쪽"><button class="btn acc">추가</button></form>${l.map(t=>`<div class="li"><input type="checkbox" data-c="${esc(t.id)}" ${t.done?'checked':''} aria-label="완료"><div style="${t.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(t.text)}</div><button class="x" data-x="${esc(t.id)}" aria-label="지우기">✕</button></div>`).join('')||'<div class="empty">오늘 할 공부를 적어 보세요</div>'}${S.todos.some(t=>t.done)?'<button class="btn soft w" id="tc" style="margin-top:12px">완료한 항목 지우기</button>':''}`;
  $('#tf').onsubmit=e=>{e.preventDefault();const v=$('#ti').value.trim();if(v)put('todos',{id:uid(),text:v,done:false,t:Date.now()});todoSheet();$('#ti').focus()};
@@ -588,6 +644,7 @@ function tick(){
  if(S.run&&S.set.alarm>0){const n=Math.floor((Date.now()-S.run.start)/(S.set.alarm*60000));if(n>alarmN){alarmN=n;beep();$('#fAl').textContent=S.set.alarm*n+'분 지났어요 · 잠깐 쉬어도 좋아요';setTimeout(()=>$('#fAl').textContent='',15000)}}
  const mn=new Date().getMinutes();if(mn!==lastMin){lastMin=mn;if(mode==='tl'&&tab==='day'&&!sheetFn)rDay()}
  if(today()!==lastDay){lastDay=today();pushGroups();render()}
+ checkGoal();
  document.title=S.run?fmt((Date.now()-S.run.start)/1000)+' · '+S.run.subj:'공부 타이머';
 }
 if(S.run)alarmN=S.set.alarm>0?Math.floor((Date.now()-S.run.start)/(S.set.alarm*60000)):0;
